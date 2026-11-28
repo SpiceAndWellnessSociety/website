@@ -96,20 +96,24 @@ export default function Flipbook({ dir, pages }: { dir: string; pages: number })
   const back = wide && turn && turn.to < page;
   const valid = (n: number) => n >= 1 && n <= pages;
   const shown = (wide ? [left, left + 1] : [page]).filter(valid);
+  // Center the book when only the cover or back page shows
+  const target = turn ? turn.to - (turn.to % 2) : left;
+  const shift = !wide ? "" : target < 1 ? "-translate-x-1/4" : target + 1 > pages ? "translate-x-1/4" : "";
 
   const arrow =
-    "grid place-items-center size-12 rounded-full text-ccivory bg-ccivory/10 hover:bg-ccivory/20 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ccivory";
+    "absolute top-1/2 z-10 -translate-y-1/2 grid place-items-center w-8 h-16 rounded-full text-ccivory bg-ccdark-tone/70 hover:bg-ccdark-tone shadow-md disabled:opacity-0 transition cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ccivory";
 
   return (
     <div
       role="region"
       aria-roledescription="flipbook"
       aria-label="Cookbook pages"
+      tabIndex={0}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") flip(1);
         if (e.key === "ArrowLeft") flip(-1);
       }}
-      className="grid grid-cols-[1fr_auto_1fr] md:grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-6"
+      className="flex flex-col items-center gap-3 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ccivory/50"
     >
       <div
         onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
@@ -117,10 +121,10 @@ export default function Flipbook({ dir, pages }: { dir: string; pages: number })
           const dx = e.changedTouches[0].clientX - touchX.current;
           if (Math.abs(dx) > 40) flip(dx < 0 ? 1 : -1);
         }}
-        className={`relative col-span-3 md:col-span-1 md:col-start-2 row-start-1 mx-auto w-full perspective-[2500px] ${
+        className={`relative w-full perspective-[2500px] transition-transform duration-700 ${shift} ${
           wide
-            ? "aspect-[1224/792] max-w-[calc((100svh_-_16rem)*1.545)]"
-            : "aspect-[612/792] max-w-[calc((100svh_-_14rem)*0.773)]"
+            ? "aspect-[1224/792] max-w-[calc((100svh_-_15rem)*1.545)]"
+            : "aspect-[612/792] max-w-[calc((100svh_-_15rem)*0.773)]"
         }`}
       >
         {wide ? (
@@ -149,28 +153,28 @@ export default function Flipbook({ dir, pages }: { dir: string; pages: number })
             )}
           </div>
         )}
+        <button
+          type="button"
+          onClick={() => flip(-1)}
+          disabled={!canPrev}
+          aria-label="Previous page"
+          className={`${arrow} left-1 md:left-0 md:-translate-x-1/2`}
+        >
+          <ChevronLeftIcon className="size-5" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          onClick={() => flip(1)}
+          disabled={!canNext}
+          aria-label="Next page"
+          className={`${arrow} right-1 md:right-0 md:translate-x-1/2`}
+        >
+          <ChevronRightIcon className="size-5" aria-hidden="true" />
+        </button>
       </div>
-      <button
-        type="button"
-        onClick={() => flip(-1)}
-        disabled={!canPrev}
-        aria-label="Previous page"
-        className={`${arrow} justify-self-start md:col-start-1 md:row-start-1`}
-      >
-        <ChevronLeftIcon className="size-7" aria-hidden="true" />
-      </button>
-      <p aria-live="polite" className="md:col-start-2 text-sm text-ccgarlic-dark tabular-nums text-center">
+      <p aria-live="polite" className="text-sm text-ccgarlic-dark tabular-nums">
         Page {shown.join("–")} of {pages}
       </p>
-      <button
-        type="button"
-        onClick={() => flip(1)}
-        disabled={!canNext}
-        aria-label="Next page"
-        className={`${arrow} justify-self-end md:col-start-3 md:row-start-1`}
-      >
-        <ChevronRightIcon className="size-7" aria-hidden="true" />
-      </button>
     </div>
   );
 }
