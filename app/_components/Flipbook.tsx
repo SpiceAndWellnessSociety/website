@@ -119,7 +119,7 @@ export default function Flipbook({ dir, pages }: { dir: string; pages: number })
         }}
         className={`relative col-span-3 md:col-span-1 md:col-start-2 row-start-1 mx-auto w-full perspective-[2500px] ${
           wide
-            ? "aspect-[1224/792] max-w-[calc((100svh_-_12rem)*1.545)]"
+            ? "aspect-[1224/792] max-w-[calc((100svh_-_16rem)*1.545)]"
             : "aspect-[612/792] max-w-[calc((100svh_-_14rem)*0.773)]"
         }`}
       >
