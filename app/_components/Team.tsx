@@ -87,7 +87,7 @@ export default function Team() {
           alt="The SAWS team, about two dozen students in red, white, and denim, standing on the wide stone steps of a columned campus library; two of them high-five in the middle."
           sizes="(min-width: 1280px) 1200px, 100vw"
           placeholder="blur"
-          className="w-full aspect-[4/3] md:aspect-[2/1] object-cover object-[50%_75%] rounded-md"
+          className="w-full aspect-[3/2] md:aspect-[2/1] object-cover object-[50%_75%] rounded-md"
         />
       )}
       <div className="grid md:grid-cols-4 gap-x-6 gap-y-8">
