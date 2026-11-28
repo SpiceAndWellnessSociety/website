@@ -51,6 +51,16 @@ export const metadata = {
 - Images: `<Figure src="/articles/x.png" width={1200} height={600} alt="..." caption="..." />`. Put the file in `public/articles/`.
 - Read time is computed from the word count.
 
+## Cookbook pages
+
+The flipbook on `/cookbook` shows pre-rendered page images, not the PDF. To add or update an edition, download its PDF and run:
+
+```bash
+npm run cookbook:pages -- path/to/cookbook.pdf 2025
+```
+
+This replaces `public/cookbook/<year>/` with one 1200px-wide webp per page (`01.webp`, `02.webp`, ...), cropped to the PDF's trim box so printer marks are cut off. Then update the `dir` and `pages` props on `Flipbook` in `app/cookbook/page.tsx`.
+
 ## Known issues
 
 - Lint and typecheck currently fail: `app/cookbook/` pages are empty stubs, `MobileMenu.tsx` calls `setState` in an effect, and ESLint also scans `.claude/worktrees/`.
