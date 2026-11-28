@@ -78,7 +78,7 @@ export default function Team() {
       aria-labelledby="team-title"
       className="scroll-mt-24 max-w-screen-xl mx-auto px-5 xl:px-10 pt-20 md:pt-28 pb-12 flex flex-col gap-10"
     >
-      <h2 id="team-title" className="text-3xl md:text-4xl font-bold">
+      <h2 id="team-title" className="text-4xl md:text-5xl font-bold leading-tight">
         Meet the team
       </h2>
       {!headshots && (
