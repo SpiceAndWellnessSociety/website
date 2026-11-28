@@ -123,7 +123,7 @@ export default function Home() {
       >
         <div aria-hidden="true" className="absolute inset-x-0 bottom-full h-[22px] bg-toran -scale-y-100" />
         <div aria-hidden="true" className="absolute inset-x-0 top-full h-[22px] bg-toran" />
-        <div className="reveal max-w-screen-lg mx-auto px-5 flex flex-col md:flex-row items-center gap-10 md:gap-14">
+        <div className="max-w-screen-lg mx-auto px-5 flex flex-col md:flex-row items-center gap-10 md:gap-14">
           <div className="relative shrink-0 size-48 md:size-60 grid place-items-center">
             <Mandala className="absolute inset-0 size-full text-ccginger" />
             <p className="relative grid place-items-center size-24 rounded-full bg-ccdark-tone font-display text-5xl font-bold tabular-nums [text-box:trim-both_cap_alphabetic]">
@@ -193,7 +193,7 @@ export default function Home() {
             {work.map(({ title, body, src, alt, span }) => (
               <li
                 key={title}
-                className={`reveal relative shrink-0 w-[80%] aspect-[4/5] md:w-auto md:aspect-auto snap-start overflow-hidden rounded-md ${span}`}
+                className={`relative shrink-0 w-[80%] aspect-[4/5] md:w-auto md:aspect-auto snap-start overflow-hidden rounded-md ${span}`}
               >
                 <Image
                   src={src}
@@ -215,8 +215,8 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="join-title" className="relative isolate py-20 md:py-28 border-y border-ccgarlic-dark">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-henna opacity-25" />
-        <div className="reveal max-w-2xl mx-auto px-5 flex flex-col items-center text-center gap-5">
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ogee opacity-30" />
+        <div className="max-w-2xl mx-auto px-5 flex flex-col items-center text-center gap-5">
           <h2 id="join-title" className={h2}>
             Come cook with us
           </h2>
