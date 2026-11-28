@@ -95,9 +95,11 @@ export default function Flipbook({ dir, pages }: { dir: string; pages: number })
   }
   const back = wide && turn && turn.to < page;
   const valid = (n: number) => n >= 1 && n <= pages;
-  const shown = (wide ? [left, left + 1] : [page]).filter(valid);
+  // The counter and centering follow the page being turned to, not the one being left
+  const dest = turn ? turn.to : page;
+  const target = dest - (dest % 2);
+  const shown = (wide ? [target, target + 1] : [dest]).filter(valid);
   // Center the book when only the cover or back page shows
-  const target = turn ? turn.to - (turn.to % 2) : left;
   const shift = !wide ? "" : target < 1 ? "-translate-x-1/4" : target + 1 > pages ? "translate-x-1/4" : "";
 
   const arrow =
