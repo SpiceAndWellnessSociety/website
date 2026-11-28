@@ -90,7 +90,7 @@ export default function Team() {
           className="w-full aspect-[4/3] md:aspect-[2/1] object-cover object-[50%_75%] rounded-md"
         />
       )}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8">
+      <div className="grid md:grid-cols-4 gap-x-6 gap-y-8">
         {team.map(({ committee, members }) => (
           <div key={committee} className="flex flex-col gap-3 border-t border-ccgarlic-dark pt-4">
             <h3 className="text-xl md:text-2xl font-bold">{committee}</h3>

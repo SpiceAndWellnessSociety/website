@@ -112,7 +112,7 @@ export default function Home() {
           fetchPriority="high"
           placeholder="blur"
           sizes="(min-width: 1024px) 45vw, 100vw"
-          className="w-full aspect-[4/3] md:aspect-[16/9] lg:aspect-square rounded-md object-cover"
+          className="-order-1 lg:order-none w-full aspect-[4/3] md:aspect-[16/9] lg:aspect-square rounded-md object-cover"
         />
       </section>
 
