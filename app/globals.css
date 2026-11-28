@@ -30,6 +30,7 @@
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-funnel);
 
   --animate-marquee: marquee 45s linear infinite;
   @keyframes marquee {
@@ -46,8 +47,23 @@
   }
 }
 
-body {
-  /* background: var(--background); */
-  /* color: var(--foreground); */
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Repeating flat ornaments as CSS backgrounds so pages don't ship SVG markup for them */
+@utility bg-toran {
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='22' stroke='%23ba603e' stroke-width='1.25'><path d='M0 0h48v4c-8 0-12 8-24 8S8 4 0 4z' fill='%233a3227' stroke='none'/><path d='M0 8c8 0 12 8 24 8s16-8 24-8' fill='none'/><circle cx='24' cy='19.5' r='1.75' fill='%23f3f0e7'/></svg>")
+    repeat-x top / 48px 22px;
+}
+
+/* Ogee lattice, the interlocking dome grid of jaali screens and block prints */
+@utility bg-ogee {
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='60' fill='none' stroke='%23967c5a' stroke-width='1'><path d='M0 0C0 16 20 14 20 30S0 44 0 60M40 0C40 16 20 14 20 30S40 44 40 60'/><g fill='%23967c5a' stroke='none'><circle cx='0' cy='30' r='1.75'/><circle cx='40' cy='30' r='1.75'/><circle cx='20' cy='0' r='1.75'/><circle cx='20' cy='60' r='1.75'/></g></svg>")
+    repeat center / 40px 60px;
 }
