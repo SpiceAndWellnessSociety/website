@@ -10,8 +10,6 @@ const headings = {
   Lunch: "Lunch",
   Dinner: "Dinner",
   Snack: "Snacks",
-  Dessert: "Desserts",
-  Drink: "Drinks",
 };
 
 export default function RecipeFilter({
