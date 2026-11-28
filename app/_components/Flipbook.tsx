@@ -123,7 +123,7 @@ export default function Flipbook({ dir, pages }: { dir: string; pages: number })
         }}
         className={`relative w-full perspective-[2500px] transition-transform duration-700 ${shift} ${
           wide
-            ? "aspect-[1224/792] max-w-[calc((100svh_-_15rem)*1.545)]"
+            ? "aspect-[1224/792] max-w-[calc((100svh_-_13rem)*1.545)]"
             : "aspect-[612/792] max-w-[calc((100svh_-_15rem)*0.773)]"
         }`}
       >

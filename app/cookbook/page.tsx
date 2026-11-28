@@ -8,10 +8,8 @@ export const metadata: Metadata = {
 
 export default function Cookbook() {
   return (
-    <main id="main" tabIndex={-1} className="flex-1 w-full overflow-x-clip outline-none pt-26">
-      {/* starts below the fixed nav, leaving room for the toran above it */}
-      <section aria-labelledby="cookbook-title" className="relative bg-ccdark-tone text-ccivory py-5">
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-full h-[22px] bg-toran -scale-y-100" />
+    <main id="main" tabIndex={-1} className="flex-1 w-full overflow-x-clip outline-none">
+      <section aria-labelledby="cookbook-title" className="relative bg-ccdark-tone text-ccivory pt-24 pb-5">
         <div aria-hidden="true" className="absolute inset-x-0 top-full h-[22px] bg-toran" />
         <div className="max-w-[1800px] mx-auto px-3 md:px-8 flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
