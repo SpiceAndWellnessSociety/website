@@ -22,11 +22,14 @@ export type Recipe = {
   tags: (typeof tags)[number][];
   description: string;
   time: string;
+  prepTime?: string;
+  cookTime?: string;
   servings?: string;
   difficulty: string;
   cost?: string;
   ingredients: Section[];
   steps: string[];
+  notes?: string[];
   nutrition?: { label: string; value: string }[];
   nutritionNote?: string;
   storage?: string;
@@ -46,6 +49,8 @@ export const recipes: Recipe[] = [
     tags: ["Vegetarian", "Vegan", "Dairy-Free", "High Protein"],
     description: "Crisp, savory crepes from a no-ferment rice and lentil batter.",
     time: "40 min + 2 hr soaking",
+    prepTime: "15 min + 2 hr soaking",
+    cookTime: "25 min",
     servings: "12 dosas",
     difficulty: "Medium",
     cost: "About $8",
@@ -59,6 +64,7 @@ export const recipes: Recipe[] = [
       "Blend with the ginger, cumin and salt into a smooth batter.",
       "Spread a ladleful thinly on a hot oiled pan and cook until crisp. Fold and serve.",
     ],
+    notes: ["The batter should pour like heavy cream; add water a spoonful at a time if it is too thick.", "Serve with sambar or coconut chutney."],
     nutrition: [
       { label: "Calories", value: "90 kcal" },
       { label: "Protein", value: "16 g" },
@@ -101,6 +107,8 @@ export const recipes: Recipe[] = [
     tags: ["Vegetarian", "High Protein"],
     description: "Spiced paneer, peppers and onions rolled in a warm paratha with mint chutney.",
     time: "30 min",
+    prepTime: "15 min",
+    cookTime: "15 min",
     servings: "4 rolls",
     difficulty: "Easy",
     cost: "About $15",
@@ -159,6 +167,8 @@ export const recipes: Recipe[] = [
     tags: ["Vegetarian", "Vegan", "Dairy-Free"],
     description: "Chickpeas simmered in a tomato and onion masala. Serve over rice or with roti.",
     time: "30 min",
+    prepTime: "10 min",
+    cookTime: "20 min",
     servings: "4",
     difficulty: "Medium",
     cost: "About $12",
@@ -170,6 +180,7 @@ export const recipes: Recipe[] = [
       "Add the ginger-garlic paste, tomatoes and spices and cook until soft.",
       "Add the chickpeas and a splash of water and simmer for 10 min.",
     ],
+    notes: ["Mash a few chickpeas against the side of the pan for a thicker gravy."],
     nutrition: [
       { label: "Calories", value: "280 kcal" },
       { label: "Protein", value: "11 g" },
@@ -189,6 +200,8 @@ export const recipes: Recipe[] = [
     tags: ["Gluten-Free", "High Protein"],
     description: "Yogurt-marinated chicken over rice with a cucumber salad.",
     time: "40 min",
+    prepTime: "20 min",
+    cookTime: "20 min",
     servings: "2",
     difficulty: "Easy",
     ingredients: [
@@ -231,6 +244,8 @@ export const recipes: Recipe[] = [
     tags: ["Vegetarian"],
     description: "Grated carrots slowly cooked in milk with cardamom and nuts.",
     time: "45 min",
+    prepTime: "10 min",
+    cookTime: "35 min",
     servings: "4",
     difficulty: "Medium",
     ingredients: [{ items: ["500 g carrots, grated", "2 cups milk", "¼ cup sugar", "1 tbsp ghee", "¼ tsp cardamom", "2 tbsp chopped nuts"] }],
@@ -239,6 +254,7 @@ export const recipes: Recipe[] = [
       "Stir in the sugar and ghee and cook until thick.",
       "Add the cardamom and top with the nuts.",
     ],
+    notes: ["Stir often near the end so the milk solids don't catch on the pan."],
     storage: "Refrigerate for up to 4 days.",
   },
   {

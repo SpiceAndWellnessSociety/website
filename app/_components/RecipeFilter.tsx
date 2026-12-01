@@ -49,7 +49,7 @@ export default function RecipeFilter({
                 aria-pressed={active.includes(tag)}
                 onClick={() => toggle(tag)}
                 className={cn(
-                  "rounded-full px-3 py-1.5 text-sm ring-1 outline-none focus-visible:ring-2 focus-visible:ring-ccspice transition-colors",
+                  "rounded-md px-3 py-1.5 text-sm ring-1 outline-none focus-visible:ring-2 focus-visible:ring-ccspice transition-colors",
                   active.includes(tag)
                     ? "bg-ccspice text-ccivory ring-ccspice"
                     : "bg-white/60 ring-ccgarlic-dark hover:ring-ccspice",
@@ -92,7 +92,7 @@ export default function RecipeFilter({
                 {group.length}
               </span>
             </h3>
-            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               {group.map((item) => item.card)}
             </ul>
           </section>

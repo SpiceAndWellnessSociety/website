@@ -17,11 +17,8 @@ export default function RecipeIndex() {
       .toLowerCase(),
     card: (
       <li key={recipe.slug}>
-        <Link
-          href={`/cookbook/${recipe.slug}`}
-          className="group flex flex-col h-full rounded-md overflow-hidden bg-white/60 ring-1 ring-ccgarlic-dark hover:ring-ccspice focus-visible:ring-2 focus-visible:ring-ccspice outline-none transition-shadow"
-        >
-          <div className="relative aspect-[4/3] bg-ccdark-tone">
+        <Link href={`/cookbook/${recipe.slug}`} className="group flex flex-col gap-3 outline-none">
+          <div className="relative aspect-[3/2] rounded-sm overflow-hidden bg-ccdark-tone group-focus-visible:ring-2 group-focus-visible:ring-ccspice">
             {recipe.image ? (
               <Image
                 src={recipe.image}
@@ -35,24 +32,17 @@ export default function RecipeIndex() {
               <div className="absolute inset-0 bg-ogee opacity-40" />
             )}
           </div>
-          <div className="flex flex-col flex-1 gap-2 p-4">
+          <div>
             <h4 className="font-display text-lg font-bold leading-snug group-hover:text-ccspice group-focus-visible:text-ccspice transition-colors">
               {recipe.title}
             </h4>
-            <p className="text-ccgarlic-light">{recipe.description}</p>
-            <p className="flex flex-wrap items-center gap-x-2 text-sm">
+            <p className="mt-1 flex flex-wrap items-center gap-x-2 text-sm">
               <span>{recipe.author}</span>
               <span aria-hidden="true">•</span>
               <span>{recipe.time}</span>
             </p>
             {recipe.tags.length > 0 && (
-              <ul className="mt-auto pt-2 flex flex-wrap gap-1.5" aria-label="Tags">
-                {recipe.tags.map((tag) => (
-                  <li key={tag} className="rounded-full px-2 py-0.5 text-xs bg-ccivory ring-1 ring-ccgarlic-dark">
-                    {tag}
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-1 text-sm text-ccgarlic-light">{recipe.tags.join(", ")}</p>
             )}
           </div>
         </Link>
