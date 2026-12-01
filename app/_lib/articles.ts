@@ -24,13 +24,22 @@ export async function getArticle(slug: string) {
   return mod;
 }
 
+export function getText(slug: string) {
+  return (
+    fs
+      .readFileSync(path.join(dir, `${slug}.mdx`), "utf-8")
+      // drop import/export blocks, JSX, expressions, and markdown syntax so only prose is left
+      .replace(/^(import|export) [\s\S]*?\n\s*\n/gm, "")
+      .replace(/<[^>]*>|\{[^}]*\}/g, "")
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+      .replace(/\[\^[^\]]*\]:?|[*#]/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+  );
+}
+
 export function readTime(slug: string) {
-  const text = fs
-    .readFileSync(path.join(dir, `${slug}.mdx`), "utf-8")
-    // drop import/export blocks, JSX tags, and expressions so only prose is counted
-    .replace(/^(import|export) [\s\S]*?\n\s*\n/gm, "")
-    .replace(/<[^>]*>|\{[^}]*\}/g, "");
-  return Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 200));
+  return Math.max(1, Math.round(getText(slug).split(" ").length / 200));
 }
 
 export async function getArticles() {
@@ -39,6 +48,8 @@ export async function getArticles() {
       ...(await getArticle(slug)).metadata,
       slug,
       readTime: readTime(slug),
+      headings: getHeadings(slug).map((h) => h.title).join(" "),
+      body: getText(slug),
     })),
   );
   return articles.sort((a, b) => b.date.localeCompare(a.date));

@@ -3,8 +3,9 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowRightIcon } from "@heroicons/react/20/solid";
 import { getArticles } from "@/app/_lib/articles";
-import Pagination from "@/app/_components/Pagination";
+import ArticleSearch from "@/app/_components/ArticleSearch";
 import SearchBar from "@/app/_components/SearchBar";
+import Snippet from "@/app/_components/Snippet";
 
 export const ensureStatic = "navigation";
 
@@ -50,6 +51,7 @@ export default async function Page() {
               {article.title}
             </h2>
             <p className="mt-2 text-ccgarlic-light">{article.blurb}</p>
+            <Snippet slug={article.slug} />
             <p className="mt-3 flex flex-wrap items-center gap-x-2 text-sm">
               <span>{article.author}</span>
               <span aria-hidden="true">•</span>
@@ -80,9 +82,16 @@ export default async function Page() {
       </header>
       {/* search params only exist in the browser, so the static HTML shows page one */}
       <Suspense fallback={<ol className={list}>{cards.slice(0, PER_PAGE)}</ol>}>
-        <Pagination perPage={PER_PAGE} className={list}>
+        <ArticleSearch
+          entries={articles.map(({ slug, title, blurb, author, headings, body }) => ({
+            slug,
+            fields: [title, `${blurb} ${author} ${headings}`, body],
+          }))}
+          perPage={PER_PAGE}
+          className={list}
+        >
           {cards}
-        </Pagination>
+        </ArticleSearch>
       </Suspense>
     </main>
   );
