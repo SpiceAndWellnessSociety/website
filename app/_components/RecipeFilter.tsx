@@ -85,7 +85,7 @@ export default function RecipeFilter({
           <section key={category} aria-labelledby={`recipes-${category}`} className="mt-10">
             <h3
               id={`recipes-${category}`}
-              className="mb-4 pb-2 flex items-baseline gap-3 border-b border-ccgarlic-dark text-2xl font-bold"
+              className="scroll-mt-28 mb-4 pb-2 flex items-baseline gap-3 border-b border-ccgarlic-dark text-2xl font-bold"
             >
               {headings[category]}
               <span className="font-sans text-sm font-normal tracking-normal text-ccgarlic-light">

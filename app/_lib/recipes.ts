@@ -49,7 +49,7 @@ export const recipes: Recipe[] = [
     tags: ["Vegetarian", "Vegan", "Dairy-Free", "High Protein"],
     description: "Crisp, savory crepes from a no-ferment rice and lentil batter.",
     time: "40 min + 2 hr soaking",
-    prepTime: "15 min + 2 hr soaking",
+    prepTime: "15 min",
     cookTime: "25 min",
     servings: "12 dosas",
     difficulty: "Medium",

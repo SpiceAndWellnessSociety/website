@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowLeftIcon } from "@heroicons/react/20/solid";
 import { getRecipe, recipes } from "@/app/_lib/recipes";
 import PrintButton from "@/app/_components/PrintButton";
 
@@ -46,62 +45,91 @@ export default function Page({ params }: PageProps<"/cookbook/[recipe]">) {
 
 // ruled, small-caps section heads, like a printed recipe card
 const heading =
-  "mb-5 print:mb-3 pt-3 break-after-avoid border-t-4 border-ccdark-tone font-sans text-sm font-bold uppercase tracking-widest";
+  "mb-5 print:mb-3 pt-3 break-after-avoid border-t border-ccdark-tone font-sans text-sm font-bold uppercase tracking-widest";
 const columns = "grid gap-x-12 gap-y-8 md:grid-cols-[2fr_3fr] print:block";
 
 async function Recipe({ params }: Pick<PageProps<"/cookbook/[recipe]">, "params">) {
   const recipe = getRecipe((await params).recipe);
   if (!recipe) notFound();
 
-  const facts = [
-    ["Total time", recipe.time],
-    ["Prep", recipe.prepTime],
-    ["Cook", recipe.cookTime],
+  const split = [recipe.prepTime && `${recipe.prepTime} prep`, recipe.cookTime && `${recipe.cookTime} cook`]
+    .filter(Boolean)
+    .join(" + ");
+  const facts: [string, React.ReactNode][] = [
+    [
+      "Total time",
+      <>
+        {recipe.time}
+        {split && <span className="block font-normal text-ccgarlic-light print:inline print:ml-1">({split})</span>}
+      </>,
+    ],
     ["Difficulty", recipe.difficulty],
-    ["Cost", recipe.cost],
-    ["Diet", recipe.tags.join(", ")],
-  ].filter(([, value]) => value);
+    ...(recipe.cost ? [["Cost", recipe.cost] as [string, string]] : []),
+    ...(recipe.tags.length ? [["Diet", recipe.tags.join(", ")] as [string, string]] : []),
+  ];
+
+  const intro = (
+    <div>
+      <h1 className="text-4xl md:text-5xl print:text-3xl font-bold">{recipe.title}</h1>
+      <p className="mt-3 text-sm">By {recipe.author}</p>
+      {recipe.submitted && (
+        <p className="mt-1 text-xs text-ccgarlic-light">
+          Submitted{" "}
+          {new Date(recipe.submitted).toLocaleDateString("en-US", {
+            dateStyle: "long",
+            timeZone: "UTC",
+          })}
+        </p>
+      )}
+      <p className="mt-4 text-lg leading-relaxed print:text-base">{recipe.description}</p>
+    </div>
+  );
+
+  const summary = (
+    <div>
+      <dl className="text-sm divide-y divide-ccgarlic-dark border-y border-ccgarlic-dark print:flex print:flex-wrap print:gap-x-6 print:gap-y-1 print:divide-y-0 print:border-0">
+        {facts.map(([label, value]) => (
+          <div key={label} className="grid grid-cols-[7rem_1fr] gap-3 py-2 print:flex print:gap-1.5 print:py-0">
+            <dt className="text-ccgarlic-light">{label}</dt>
+            <dd className="font-semibold">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="mt-4">
+        <PrintButton />
+      </div>
+    </div>
+  );
 
   return (
     <article className="print:text-black print:text-sm">
-      <Link
-        href="/cookbook#recipes"
-        className="inline-flex items-center gap-1 text-sm font-bold text-ccspice hover:underline underline-offset-2 print:hidden"
-      >
-        <ArrowLeftIcon className="size-4" aria-hidden="true" />
-        All recipes
-      </Link>
+      <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-1.5 text-sm print:hidden">
+        <Link href="/cookbook#recipes" className="underline underline-offset-2 opacity-70 hover:opacity-100 transition-opacity">
+          Cookbook
+        </Link>
+        <span aria-hidden="true" className="opacity-50">/</span>
+        <Link
+          href={`/cookbook#recipes-${recipe.category}`}
+          className="underline underline-offset-2 opacity-70 hover:opacity-100 transition-opacity"
+        >
+          {recipe.category}
+        </Link>
+        <span aria-hidden="true" className="opacity-50">/</span>
+        <Link
+          href={`/cookbook/${recipe.slug}`}
+          aria-current="page"
+          className="truncate underline underline-offset-2 hover:text-ccspice transition-colors"
+        >
+          {recipe.title}
+        </Link>
+      </nav>
 
-      <header className={`mt-6 ${columns}`}>
-        <div>
-          <p className="text-sm font-bold uppercase tracking-wide text-ccspice print:text-black">
-            {recipe.category}
-          </p>
-          <h1 className="mt-1 text-4xl md:text-5xl print:text-3xl font-bold">{recipe.title}</h1>
-          <p className="mt-3 text-sm">By {recipe.author}</p>
-          {recipe.submitted && (
-            <p className="mt-1 text-xs text-ccgarlic-light">
-              Submitted{" "}
-              {new Date(recipe.submitted).toLocaleDateString("en-US", {
-                dateStyle: "long",
-                timeZone: "UTC",
-              })}
-            </p>
-          )}
-          <p className="mt-4 text-lg leading-relaxed print:text-base">{recipe.description}</p>
-          <dl className="mt-6 text-sm divide-y divide-ccgarlic-dark border-y border-ccgarlic-dark print:mt-3 print:flex print:flex-wrap print:gap-x-6 print:gap-y-1 print:divide-y-0 print:border-0">
-            {facts.map(([label, value]) => (
-              <div key={label} className="grid grid-cols-[7rem_1fr] gap-3 py-2 print:flex print:gap-1.5 print:py-0">
-                <dt className="text-ccgarlic-light">{label}</dt>
-                <dd className="font-semibold">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-4">
-            <PrintButton />
+      {recipe.image ? (
+        <header className={columns}>
+          <div className="flex flex-col gap-6 print:gap-3">
+            {intro}
+            {summary}
           </div>
-        </div>
-        {recipe.image && (
           <div className="relative aspect-[4/3] md:aspect-auto md:min-h-80 rounded-sm overflow-hidden bg-ccdark-tone print:hidden">
             <Image
               src={recipe.image}
@@ -112,8 +140,14 @@ async function Recipe({ params }: Pick<PageProps<"/cookbook/[recipe]">, "params"
               className="object-cover"
             />
           </div>
-        )}
-      </header>
+        </header>
+      ) : (
+        // without a photo the facts move up beside the title instead of leaving a hole
+        <header className="grid gap-x-12 gap-y-6 md:grid-cols-[3fr_2fr] md:items-end print:block">
+          {intro}
+          <div className="print:mt-3">{summary}</div>
+        </header>
+      )}
 
       <div className={`mt-12 print:mt-4 ${columns}`}>
         <section
@@ -152,9 +186,14 @@ async function Recipe({ params }: Pick<PageProps<"/cookbook/[recipe]">, "params"
             </h2>
             <ol className="flex flex-col gap-6 print:gap-2">
               {recipe.steps.map((step, i) => (
-                <li key={i} className="break-inside-avoid">
-                  <h3 className="mb-1 font-sans text-base font-bold tracking-normal">Step {i + 1}</h3>
-                  <p className="leading-relaxed">{step}</p>
+                <li key={i} className="flex gap-4 break-inside-avoid">
+                  <span
+                    aria-hidden="true"
+                    className="size-8 shrink-0 flex items-center justify-center rounded-full bg-ccspice text-ccivory text-sm font-bold print:size-6 print:bg-transparent print:text-black print:border print:border-black"
+                  >
+                    {i + 1}
+                  </span>
+                  <p className="pt-1 leading-relaxed print:pt-0">{step}</p>
                 </li>
               ))}
             </ol>
