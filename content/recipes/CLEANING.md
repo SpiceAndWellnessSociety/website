@@ -3,7 +3,7 @@
 How `recipes.json` was produced from the raw import in `raw/`. The raw files are untouched.
 
 - **Site:** `raw/site-recipes.json`, 43 records (raw `id` 2–44) from https://sawscookbook2025.vercel.app/.
-- **PDF:** `raw/cookbook-2025-pdf.txt`, the 2025 cookbook (19 recipes, mostly condensed versions of site recipes).
+- **PDF:** the 2025 cookbook (19 recipes, mostly condensed versions of site recipes). Its pages are the flipbook images in `public/cookbook/2025/`. Page numbers below are the printed ones; printed page *n* is image *n* + 3.
 - **Result:** 46 recipes: 43 site records − 2 duplicates = 41, plus 5 recipes that are only in the PDF. (The PDF's "Neal's Rajma" is the site's Neal's Dal Makhani, so it isn't counted as new.)
 
 ## Rules applied to every recipe
