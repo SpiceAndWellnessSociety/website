@@ -1,6 +1,9 @@
 import { MagnifyingGlassIcon } from "@heroicons/react/20/solid";
 
-export default function SearchBar({ placeholder }: { placeholder: string }) {
+export default function SearchBar({
+  placeholder,
+  ...props
+}: React.ComponentProps<"input"> & { placeholder: string }) {
   return (
     <div
       role="search"
@@ -13,6 +16,7 @@ export default function SearchBar({ placeholder }: { placeholder: string }) {
         aria-label={placeholder}
         placeholder={placeholder}
         className="w-full bg-transparent outline-none placeholder:text-ccgarlic-light"
+        {...props}
       />
     </div>
   );
