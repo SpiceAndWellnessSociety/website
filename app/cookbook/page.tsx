@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowDownTrayIcon } from "@heroicons/react/20/solid";
 import Flipbook from "../_components/Flipbook";
+import RecipeIndex from "../_components/RecipeIndex";
 
 export const metadata: Metadata = {
   title: "Cookbook | SAWS",
@@ -33,6 +34,7 @@ export default function Cookbook() {
           <Flipbook dir="/cookbook/2025" pages={28} />
         </div>
       </section>
+      <RecipeIndex />
     </main>
   );
 }

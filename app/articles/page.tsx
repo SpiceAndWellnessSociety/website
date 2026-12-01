@@ -5,6 +5,7 @@ import { ArrowRightIcon } from "@heroicons/react/20/solid";
 import { getArticles } from "@/app/_lib/articles";
 import ArticleSearch from "@/app/_components/ArticleSearch";
 import SearchBar from "@/app/_components/SearchBar";
+import SearchInput from "@/app/_components/SearchInput";
 import Snippet from "@/app/_components/Snippet";
 
 export const ensureStatic = "navigation";
@@ -77,7 +78,9 @@ export default async function Page() {
           </p>
         </div>
         <div className="md:w-80">
-          <SearchBar placeholder="Search articles..." />
+          <Suspense fallback={<SearchBar placeholder="Search articles..." />}>
+            <SearchInput placeholder="Search articles..." />
+          </Suspense>
         </div>
       </header>
       {/* search params only exist in the browser, so the static HTML shows page one */}
