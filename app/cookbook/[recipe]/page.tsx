@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getRecipe, recipes } from "@/app/_lib/recipes";
-import PrintButton from "@/app/_components/PrintButton";
+import RecipeActions from "@/app/_components/RecipeActions";
 
 export const ensureStatic = "navigation";
 
@@ -96,7 +96,7 @@ async function Recipe({ params }: Pick<PageProps<"/cookbook/[recipe]">, "params"
         ))}
       </dl>
       <div className="mt-4">
-        <PrintButton />
+        <RecipeActions title={recipe.title} />
       </div>
     </div>
   );
@@ -142,10 +142,24 @@ async function Recipe({ params }: Pick<PageProps<"/cookbook/[recipe]">, "params"
           </div>
         </header>
       ) : (
-        // without a photo the facts move up beside the title instead of leaving a hole
-        <header className="grid gap-x-12 gap-y-6 md:grid-cols-[3fr_2fr] md:items-end print:block">
-          {intro}
-          <div className="print:mt-3">{summary}</div>
+        // without a photo the header is text-led: a wider intro over a full-width strip of facts
+        <header>
+          <div className="max-w-3xl">{intro}</div>
+          <div className="mt-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-8 py-5 border-y border-ccgarlic-dark print:mt-3 print:py-0 print:border-0">
+            <dl className="flex-1 flex flex-wrap gap-x-10 gap-y-4 text-sm print:gap-x-6 print:gap-y-1">
+              {facts.map(([label, value]) => (
+                <div key={label} className="print:flex print:gap-1.5">
+                  <dt className="text-xs uppercase tracking-wider text-ccgarlic-light print:text-sm print:normal-case print:tracking-normal">
+                    {label}
+                  </dt>
+                  <dd className="mt-1 font-semibold print:mt-0">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="shrink-0">
+              <RecipeActions title={recipe.title} />
+            </div>
+          </div>
         </header>
       )}
 
