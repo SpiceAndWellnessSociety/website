@@ -29,7 +29,7 @@ How `recipes.json` was produced from the raw import in `raw/`. The raw files are
 - `time`, `cost`, `servings`: shortened to a consistent form ("30 min", "1 hr 15 min", "About $15", "$10–15"). Soaking and marinating are kept as "+ 3–4 hr soaking". `servings` is set only where the source states a yield. The PDF says "1 serving" on almost every page, which looks like a template default, so it wasn't used.
 - `nutrition`: reduced to the same core fields in the same order: Calories, Protein, Carbs, Fat, Saturated fat, Fiber, Sugar, Sodium (or Salt where only salt was given). Long micronutrient lists (vitamins, cholesterol, potassium…) were dropped; they're still in the raw file. "~" became "About". When the basis isn't one serving (per waffle, per can, whole pan), `nutritionNote` says so.
 - `source`: the URL the submitter gave (tracking fragments like `#ingredients` and `?v=…` removed), or a short note ("Family recipe", "Neal's own recipe"). "My mom" became "Family recipe".
-- `image`: copied to `public/cookbook/<slug>.<ext>`. Three files the site served as `.jpg` were actually WebP; they're saved as `.webp`. **Five recipes showed the submitter's headshot as the recipe photo** (Cheat's Black Dhal, Mutton Keema Aloo Cutlets, Tandoori Salmon, Chickpea Chaat, Butternut Squash Curry). Those were dropped; those recipes have no image.
+- `image`: `/cookbook/recipes/<slug>.webp`. Every photo was resized and converted to WebP (see "Porting to the site" below); three of the site's `.jpg` files were already WebP inside. **Five recipes showed the submitter's headshot as the recipe photo** (Cheat's Black Dhal, Mutton Keema Aloo Cutlets, Tandoori Salmon, Chickpea Chaat, Butternut Squash Curry). Those were dropped; those recipes have no image.
 
 **Tags**
 
@@ -139,7 +139,7 @@ Below, each recipe lists only what's specific to it. Tag changes are written old
 - Steps: "Makes 6 servings." moved to `servings: 6`; ingredient quantities repeated in the steps removed.
 - "chopped (1-inch)" → "cut into 1-inch pieces".
 - Nutrition: dropped calcium, iron, magnesium, potassium, vitamin C (they're mentioned in benefits).
-- Image: the site's `/Chhole.jpg` is a WebP file → saved as `chhole.webp`.
+- Image: the site's `/Chhole.jpg` is actually a WebP file (6000×4000); it was converted like the rest.
 - Cost "Estimate about ~$15" → "About $15".
 - Tags: VHP, LI, HP, Vegan, SA, HH → **Vegetarian, Vegan, Dairy-Free** (6 g protein).
 
@@ -333,7 +333,7 @@ Below, each recipe lists only what's specific to it. Tag changes are written old
 - Tags: 10min, VHP, HP, SA, HH → **Vegetarian, Vegan, Dairy-Free, High Protein, Quick** (18 g; "oil or ghee" counts as vegan).
 
 ### Veg Kolhapuri (raw 41) → `veg-kolhapuri`
-- Image file on the site was "Veg Kolhapur.jpg" (typo in the filename) → `veg-kolhapuri.jpg`.
+- Image file on the site was "Veg Kolhapur.jpg" (typo in the filename) → `veg-kolhapuri.webp`.
 - "(microwave in water 60–90 sec to soften)" removed from the cashew line (it's step 1). Dried red chilies were listed but unused; added to step 2.
 - Steps: "→" arrows → words.
 - Source "My mom" → "Family recipe".
@@ -370,6 +370,28 @@ These 5 recipes are in the published 2025 cookbook but not on the site. They wer
 - **Date & Nut Ladoo** → `date-nut-ladoo` (Nithya Mamalayan, "traditional North Indian dish", p. 23). Snack (the PDF's section). Tags: **Vegetarian, Vegan, Dairy-Free, Quick** (ghee is optional).
 
 PDF recipes that match site recipes are noted on those recipes above. Neal's Rajma (p. 17) = Neal's Dal Makhani.
+
+## Porting to the site
+
+Changes made when this data replaced the placeholder recipes on the site (2026-12-01).
+
+**Images.** All 36 photos were resized to at most 1200 px on the long side (never enlarged), rotated per their EXIF orientation, and saved as WebP at quality 72 in `public/cookbook/recipes/<slug>.webp`. A one-off script did this with `sharp`; it isn't committed. Total size went from 11.4 MB to 3.6 MB. Four photos that were already small JPEGs grew slightly as WebP: Foxtail Millet Pongal 159 KB → 159 KB, Greek Chicken & Rice Bowl 124 → 164 KB, Pesara Pappu Upma 44 → 53 KB, Veg Kolhapuri 103 → 134 KB. The full-size originals are on the `claude/cookbook-recipes-data-backup` branch. Every `image` path changed from `/cookbook/<slug>.<ext>` to `/cookbook/recipes/<slug>.webp`.
+
+**Prep and cook times.** The site's recipe type has optional `prepTime` and `cookTime`, shown under the total time. They were added only where the submitter gave a prep/cook split in the raw `cookingTime`, and each pair adds up to the total:
+
+| Recipe | Raw `cookingTime` | `prepTime` | `cookTime` |
+| --- | --- | --- | --- |
+| Mutton Keema Aloo Cutlets | "15 mins cook time, 15 mins prep time" | 15 min | 15 min |
+| Paneer Kathi Roll | raw 7: "30 mins(20 mins cook time, 10 mins prep time)" | 10 min | 20 min |
+| Palak Paneer | raw 8: "45 minutes(30 mins cook time, 15 mins prep time)" | 15 min | 30 min |
+| Sabudana Waffles | "10 min(plus 10 min prep time)" | 10 min | 10 min |
+| Foxtail Millet Pongal | "Prep: 1 hour 10 minutes, Cook: 35 minutes, Total: 1 hour 45 minutes" | 1 hr 10 min | 35 min |
+
+Not split:
+- Pomegranate Chaat ("Prep: 10 minutes Total: 10 minutes"): all prep, so a split would only repeat the total.
+- Neal's Dal Makhani ("30 minutes active … 90 minutes waiting time for pressure cooking"): that's active vs. waiting time, not prep vs. cook.
+
+**Tips.** The type also has an optional `notes` (shown as Tips). None were added: the submissions' tips were already placed in the steps, storage or description, and moving them would be new editing.
 
 ## Flagged: please review
 

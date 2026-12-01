@@ -89,7 +89,7 @@
     "nutritionNote": "The submitter didn't say whether this is per serving or for the whole batch.",
     "storage": "The batter keeps in an airtight container in the fridge for up to 1 week; bring it to room temperature before cooking. The submitter suggests not using it more than 5 days after it starts to ferment.",
     "source": "https://www.bonappetit.com/recipe/adai-dosas",
-    "image": "/cookbook/lentil-dosas.jpg"
+    "image": "/cookbook/recipes/lentil-dosas.webp"
   },
   {
     "slug": "mutton-keema-aloo-cutlets",
@@ -100,6 +100,8 @@
     "tags": [],
     "description": "Oven-baked cutlets of spiced minced mutton (or your choice of meat) and mashed potato, coated in breadcrumbs. Ginger, garlic, cumin and coriander bring the warmth, and baking keeps them light and crisp: a protein-packed snack, tea-time treat or light meal that you can make ahead.",
     "time": "30 min",
+    "prepTime": "15 min",
+    "cookTime": "15 min",
     "servings": "16 cutlets",
     "difficulty": "Medium",
     "cost": "$10–15",
@@ -248,6 +250,8 @@
     "tags": ["Vegetarian"],
     "description": "A popular Indian street food: warm layered parathas filled with spicy paneer, mixed peppers and sweet caramelized onions, ready in about 30 minutes.",
     "time": "30 min",
+    "prepTime": "10 min",
+    "cookTime": "20 min",
     "servings": "6–8 rolls",
     "difficulty": "Easy",
     "cost": "About $80 to stock up; many ingredients are only needed in small amounts",
@@ -319,7 +323,7 @@
       "Supports digestive and metabolic health"
     ],
     "source": "https://ministryofcurry.com/easy-paneer-kathi-roll/",
-    "image": "/cookbook/paneer-kathi-roll.jpg"
+    "image": "/cookbook/recipes/paneer-kathi-roll.webp"
   },
   {
     "slug": "palak-paneer",
@@ -330,6 +334,8 @@
     "tags": ["Vegetarian"],
     "description": "A popular North Indian dish of paneer (Indian-style cottage cheese) in a creamy, spiced spinach sauce. This 45-minute version works for weeknights; serve it with basmati or coconut rice.",
     "time": "45 min",
+    "prepTime": "15 min",
+    "cookTime": "30 min",
     "difficulty": "Medium",
     "cost": "About $30",
     "ingredients": [
@@ -389,7 +395,7 @@
       "Aids in weight management"
     ],
     "source": "https://healthynibblesandbits.com/easy-palak-paneer/",
-    "image": "/cookbook/palak-paneer.jpg"
+    "image": "/cookbook/recipes/palak-paneer.webp"
   },
   {
     "slug": "butternut-squash-curry",
@@ -442,6 +448,8 @@
     "tags": ["Vegetarian", "Vegan", "Dairy-Free", "Gluten-Free"],
     "description": "Waffles made with sabudana (tapioca pearls, also called sago), a favorite for vrat. Sabudana is high in calories and carbs, which helps on fasting days. It's normally deep-fried, but cooking it in a waffle maker is quicker and healthier, and the waffles come out crispy outside and soft inside.",
     "time": "20 min + 4–6 hr soaking",
+    "prepTime": "10 min",
+    "cookTime": "10 min",
     "difficulty": "Easy",
     "cost": "About $30",
     "ingredients": [
@@ -478,7 +486,7 @@
     "nutritionNote": "Per waffle.",
     "storage": "The mixture keeps in the fridge overnight. Cooked waffles keep in an airtight container for 6 hours and pack well in lunch boxes. You can also half-cook the waffles, freeze them for up to a month, and finish cooking when ready to serve.",
     "source": "https://vspiceroute.com/sabudana-waffles/",
-    "image": "/cookbook/sabudana-waffles.jpg"
+    "image": "/cookbook/recipes/sabudana-waffles.webp"
   },
   {
     "slug": "sooji-upma",
@@ -526,7 +534,7 @@
     "storage": "Once cooled, refrigerate in an airtight container for 2–3 days.",
     "benefits": ["High in protein", "Heart healthy", "Low in fat"],
     "source": "https://www.seriouseats.com/sooji-upma-indian-semolina-breakfast-recipe",
-    "image": "/cookbook/sooji-upma.jpg"
+    "image": "/cookbook/recipes/sooji-upma.webp"
   },
   {
     "slug": "chhole",
@@ -580,7 +588,7 @@
       "Provides iron, potassium, magnesium and vitamin C."
     ],
     "source": "https://www.eatingwell.com/recipe/255186/chickpea-curry-chhole/",
-    "image": "/cookbook/chhole.webp"
+    "image": "/cookbook/recipes/chhole.webp"
   },
   {
     "slug": "baingan-bharta",
@@ -634,7 +642,7 @@
       "Ginger and garlic have anti-inflammatory and antimicrobial properties."
     ],
     "source": "https://www.eatingwell.com/recipe/266453/spicy-roasted-indian-eggplant-bhartha/",
-    "image": "/cookbook/baingan-bharta.webp"
+    "image": "/cookbook/recipes/baingan-bharta.webp"
   },
   {
     "slug": "smoked-eggplant-bharta",
@@ -691,7 +699,7 @@
     "storage": "Refrigerate for up to 4–5 days or freeze for up to 1½ months.",
     "benefits": ["Heart healthy", "Relatively low in calories"],
     "source": "https://www.ohsu.edu/sites/default/files/2019-02/January-2018-recipes.pdf",
-    "image": "/cookbook/smoked-eggplant-bharta.jpg"
+    "image": "/cookbook/recipes/smoked-eggplant-bharta.webp"
   },
   {
     "slug": "gujarati-eggplant-and-potato-curry",
@@ -759,7 +767,7 @@
       "The spices and aromatics have antioxidant properties."
     ],
     "source": "https://thewhiskaddict.com/2021/02/26/aakha-ringan-bateta-nu-shak-gujarati-eggplant-and-potato-curry/",
-    "image": "/cookbook/gujarati-eggplant-and-potato-curry.jpg"
+    "image": "/cookbook/recipes/gujarati-eggplant-and-potato-curry.webp"
   },
   {
     "slug": "quinoa-upma",
@@ -814,7 +822,7 @@
     "storage": "Refrigerate in an airtight container for 3–4 days.",
     "benefits": ["High in plant-based protein", "Rich in fiber", "Uses heart-healthy fats"],
     "source": "https://www.tarladalal.com/quinoa-veg-upma-vegan-breakfast-42265r",
-    "image": "/cookbook/quinoa-upma.jpg"
+    "image": "/cookbook/recipes/quinoa-upma.webp"
   },
   {
     "slug": "bajra-gajar-palak-paratha",
@@ -862,7 +870,7 @@
       "Bajra is gluten-free with a low glycemic index, which helps with blood sugar management."
     ],
     "source": "https://www.tarladalal.com/bajra-gajar-palak-paratha-gluten-free-recipe-38603r",
-    "image": "/cookbook/bajra-gajar-palak-paratha.jpg"
+    "image": "/cookbook/recipes/bajra-gajar-palak-paratha.webp"
   },
   {
     "slug": "elaichi-lassi",
@@ -910,7 +918,7 @@
       "Naturally cooling, especially after spicy meals."
     ],
     "source": "Neal's own recipe",
-    "image": "/cookbook/elaichi-lassi.jpg"
+    "image": "/cookbook/recipes/elaichi-lassi.webp"
   },
   {
     "slug": "neals-signature-protein-bars",
@@ -963,7 +971,7 @@
       "No artificial sweeteners, refined flours or preservatives."
     ],
     "source": "Neal's own recipe",
-    "image": "/cookbook/neals-signature-protein-bars.webp"
+    "image": "/cookbook/recipes/neals-signature-protein-bars.webp"
   },
   {
     "slug": "indian-kitchari",
@@ -1017,7 +1025,7 @@
       "Red lentils are a good source of plant-based protein and fiber, plus iron, magnesium, potassium and zinc."
     ],
     "source": "https://skinnyms.com/easy-one-pot-indian-kitchiri/",
-    "image": "/cookbook/indian-kitchari.webp"
+    "image": "/cookbook/recipes/indian-kitchari.webp"
   },
   {
     "slug": "neals-dal-makhani",
@@ -1073,7 +1081,7 @@
       "Ginger-garlic paste and cumin help soothe digestion."
     ],
     "source": "Neal's own recipe",
-    "image": "/cookbook/neals-dal-makhani.jpg"
+    "image": "/cookbook/recipes/neals-dal-makhani.webp"
   },
   {
     "slug": "bhindi-masala",
@@ -1121,7 +1129,7 @@
       "Vitamin C supports the immune system, and potassium helps regulate blood pressure."
     ],
     "source": "https://www.eatingwell.com/recipe/255180/okra-fry-bhindi-masala/",
-    "image": "/cookbook/bhindi-masala.jpg"
+    "image": "/cookbook/recipes/bhindi-masala.webp"
   },
   {
     "slug": "marinated-bean-salad",
@@ -1174,7 +1182,7 @@
     "storage": "Refrigerate for up to 1 week.",
     "benefits": ["High in fiber", "Vegetarian"],
     "source": "https://www.instagram.com/p/DMgkqLTMtZq/",
-    "image": "/cookbook/marinated-bean-salad.jpg"
+    "image": "/cookbook/recipes/marinated-bean-salad.webp"
   },
   {
     "slug": "green-romesco-couscous-salad",
@@ -1236,7 +1244,7 @@
     ],
     "storage": "Refrigerate for up to 3 days.",
     "benefits": ["Vitamin C", "Fiber, healthy fats and plant protein"],
-    "image": "/cookbook/green-romesco-couscous-salad.jpg"
+    "image": "/cookbook/recipes/green-romesco-couscous-salad.webp"
   },
   {
     "slug": "mushroom-zaatar-galette",
@@ -1286,7 +1294,7 @@
       { "label": "Sodium", "value": "380 mg" }
     ],
     "storage": "Refrigerate for up to 1 week.",
-    "image": "/cookbook/mushroom-zaatar-galette.jpg"
+    "image": "/cookbook/recipes/mushroom-zaatar-galette.webp"
   },
   {
     "slug": "one-pan-chicken-kadhai",
@@ -1340,7 +1348,7 @@
     "nutritionNote": "For the whole pan.",
     "storage": "Refrigerate for 3–4 days.",
     "benefits": ["High protein"],
-    "image": "/cookbook/one-pan-chicken-kadhai.jpg"
+    "image": "/cookbook/recipes/one-pan-chicken-kadhai.webp"
   },
   {
     "slug": "greek-chicken-rice-bowl",
@@ -1421,7 +1429,7 @@
     ],
     "nutritionNote": "Per bowl.",
     "storage": "Refrigerate for 3–4 days.",
-    "image": "/cookbook/greek-chicken-rice-bowl.jpg"
+    "image": "/cookbook/recipes/greek-chicken-rice-bowl.webp"
   },
   {
     "slug": "chicken-biryani-bowl",
@@ -1469,7 +1477,7 @@
     "nutritionNote": "Spices aren't counted.",
     "storage": "Refrigerate in an airtight container for up to 3 days.",
     "benefits": ["High protein (49 g)", "Balanced macronutrients", "Heart health", "Digestive benefits"],
-    "image": "/cookbook/chicken-biryani-bowl.webp"
+    "image": "/cookbook/recipes/chicken-biryani-bowl.webp"
   },
   {
     "slug": "chicken-mushroom-cabbage-rolls",
@@ -1532,7 +1540,7 @@
     "storage": "Refrigerate for 3–4 days.",
     "benefits": ["Low carb", "High fiber", "High protein"],
     "source": "https://www.instagram.com/p/DQKIE0OEfvV/",
-    "image": "/cookbook/chicken-mushroom-cabbage-rolls.jpg"
+    "image": "/cookbook/recipes/chicken-mushroom-cabbage-rolls.webp"
   },
   {
     "slug": "crunchy-spicy-chickpea-bites",
@@ -1573,7 +1581,7 @@
     ],
     "storage": "Keeps for up to 1 month at room temperature.",
     "source": "https://www.instagram.com/p/C1pRImtqRfw/",
-    "image": "/cookbook/crunchy-spicy-chickpea-bites.jpg"
+    "image": "/cookbook/recipes/crunchy-spicy-chickpea-bites.webp"
   },
   {
     "slug": "foxtail-millet-pongal",
@@ -1584,6 +1592,8 @@
     "tags": ["Vegetarian", "Gluten-Free", "Under $10"],
     "description": "A wholesome, comforting South Indian breakfast of foxtail millet and yellow moong dal cooked together until creamy, then tempered with cumin, black pepper, ginger, curry leaves and cashews fried in ghee. Traditional pongal flavors with the benefits of an ancient grain, especially suited to winter and harvest festivals like Pongal.",
     "time": "1 hr 45 min (including 1 hr soaking)",
+    "prepTime": "1 hr 10 min",
+    "cookTime": "35 min",
     "servings": "4",
     "difficulty": "Easy",
     "cost": "About $8",
@@ -1629,7 +1639,7 @@
       "Gluten-free with a lower glycemic impact"
     ],
     "source": "https://www.archanaskitchen.com/recipe/foxtail-millet-pongal-recipe",
-    "image": "/cookbook/foxtail-millet-pongal.jpg"
+    "image": "/cookbook/recipes/foxtail-millet-pongal.webp"
   },
   {
     "slug": "pomegranate-chaat",
@@ -1674,7 +1684,7 @@
     "storage": "Best served immediately, before the sev gets soggy. Without the sev and chutney, the fruit and vegetable mix keeps in an airtight container in the fridge for up to 1 day.",
     "benefits": ["Rich in antioxidants and vitamins", "High in fiber", "Heart healthy", "Low calorie"],
     "source": "https://evergreendishes.com/2018/07/12/pomegranate-chaat/",
-    "image": "/cookbook/pomegranate-chaat.jpg"
+    "image": "/cookbook/recipes/pomegranate-chaat.webp"
   },
   {
     "slug": "winter-protein-bowl",
@@ -1736,7 +1746,7 @@
       "Uses winter produce"
     ],
     "source": "Family recipe",
-    "image": "/cookbook/winter-protein-bowl.webp"
+    "image": "/cookbook/recipes/winter-protein-bowl.webp"
   },
   {
     "slug": "chickpea-shakshuka",
@@ -1787,7 +1797,7 @@
       "Provides vitamin C, B vitamins, iron and potassium in a low-calorie meal."
     ],
     "source": "Family recipe",
-    "image": "/cookbook/chickpea-shakshuka.jpg"
+    "image": "/cookbook/recipes/chickpea-shakshuka.webp"
   },
   {
     "slug": "aloo-palak",
@@ -1841,7 +1851,7 @@
     "storage": "Refrigerate for 3–4 days.",
     "benefits": ["Spinach is a good source of iron and other micronutrients", "A good source of carbohydrates"],
     "source": "https://www.teaforturmeric.com/easy-spinach-potato-curry-aloo-palak/",
-    "image": "/cookbook/aloo-palak.jpg"
+    "image": "/cookbook/recipes/aloo-palak.webp"
   },
   {
     "slug": "puda",
@@ -1902,7 +1912,7 @@
       "Greek yogurt adds protein and probiotics, and the vegetables add vitamins A and C."
     ],
     "source": "Family recipe",
-    "image": "/cookbook/puda.jpg"
+    "image": "/cookbook/recipes/puda.webp"
   },
   {
     "slug": "gajar-ka-halwa",
@@ -1948,7 +1958,7 @@
       "Milk provides calcium and vitamin D, and the nuts and ghee add healthy fats."
     ],
     "source": "https://www.indianhealthyrecipes.com/carrot-halwa-recipe-gajar-ka-halwa-recipe/",
-    "image": "/cookbook/gajar-ka-halwa.webp"
+    "image": "/cookbook/recipes/gajar-ka-halwa.webp"
   },
   {
     "slug": "pesara-pappu-vegetable-upma",
@@ -2003,7 +2013,7 @@
       "Keeps you full longer"
     ],
     "source": "Family recipe",
-    "image": "/cookbook/pesara-pappu-vegetable-upma.jpg"
+    "image": "/cookbook/recipes/pesara-pappu-vegetable-upma.webp"
   },
   {
     "slug": "veg-kolhapuri",
@@ -2068,7 +2078,7 @@
       "Great for meal prep"
     ],
     "source": "Family recipe",
-    "image": "/cookbook/veg-kolhapuri.jpg"
+    "image": "/cookbook/recipes/veg-kolhapuri.webp"
   },
   {
     "slug": "gujarati-cauliflower-peas-sabzi",
@@ -2124,7 +2134,7 @@
       "Low glycemic and high in volume for few calories"
     ],
     "source": "Traditional Gujarati household recipe (adapted)",
-    "image": "/cookbook/gujarati-cauliflower-peas-sabzi.jpg"
+    "image": "/cookbook/recipes/gujarati-cauliflower-peas-sabzi.webp"
   },
   {
     "slug": "moong-dal-chilla",
@@ -2170,7 +2180,7 @@
     "storage": "Refrigerate in an airtight container for up to 2 days.",
     "benefits": ["High in protein", "Low in calories", "Rich in fiber", "Low in fat"],
     "source": "https://toneopeats.com/blogs/moong-dal-chilla-calories",
-    "image": "/cookbook/moong-dal-chilla.jpg"
+    "image": "/cookbook/recipes/moong-dal-chilla.webp"
   },
   {
     "slug": "moong-sprouts-salad",
@@ -2217,7 +2227,7 @@
     ],
     "storage": "Refrigerate leftovers in an airtight container for up to 1 day.",
     "source": "https://www.myweekendkitchen.in/moong-dal-sprouts-salad/",
-    "image": "/cookbook/moong-sprouts-salad.jpg"
+    "image": "/cookbook/recipes/moong-sprouts-salad.webp"
   },
   {
     "slug": "masala-egg-scramble",
