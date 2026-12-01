@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { PrinterIcon, ShareIcon } from "@heroicons/react/20/solid";
+import { PaperAirplaneIcon, PrinterIcon } from "@heroicons/react/20/solid";
 
 const btn =
   "inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-semibold ring-1 ring-ccgarlic-dark hover:bg-ccdark-tone hover:text-ccivory hover:ring-ccdark-tone transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ccspice";
@@ -28,7 +28,7 @@ export default function RecipeActions({ title }: { title: string }) {
         Print
       </button>
       <button type="button" onClick={share} className={btn}>
-        <ShareIcon className="size-4" aria-hidden="true" />
+        <PaperAirplaneIcon className="size-4" aria-hidden="true" />
         <span aria-live="polite">{label}</span>
       </button>
     </div>
