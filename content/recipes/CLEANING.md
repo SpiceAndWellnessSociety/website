@@ -29,7 +29,7 @@ How `recipes.json` was produced from the raw import in `raw/`. The raw files are
 - `time`, `cost`, `servings`: shortened to a consistent form ("30 min", "1 hr 15 min", "About $15", "$10–15"). Soaking and marinating are kept as "+ 3–4 hr soaking". `servings` is set only where the source states a yield. The PDF says "1 serving" on almost every page, which looks like a template default, so it wasn't used.
 - `nutrition`: reduced to the same core fields in the same order: Calories, Protein, Carbs, Fat, Saturated fat, Fiber, Sugar, Sodium (or Salt where only salt was given). Long micronutrient lists (vitamins, cholesterol, potassium…) were dropped; they're still in the raw file. "~" became "About". When the basis isn't one serving (per waffle, per can, whole pan), `nutritionNote` says so.
 - `source`: the URL the submitter gave (tracking fragments like `#ingredients` and `?v=…` removed), or a short note ("Family recipe", "Neal's own recipe"). "My mom" became "Family recipe".
-- `image`: `/cookbook/recipes/<slug>.webp`. Every photo was resized and converted to WebP (see "Porting to the site" below); three of the site's `.jpg` files were already WebP inside. **Five recipes showed the submitter's headshot as the recipe photo** (Cheat's Black Dhal, Mutton Keema Aloo Cutlets, Tandoori Salmon, Chickpea Chaat, Butternut Squash Curry). Those were dropped; those recipes have no image.
+- `image`: `/cookbook/recipes/<slug>.webp`. Every photo was resized and converted to WebP (see "Porting to the site" below); three of the site's `.jpg` files were already WebP inside. The site picks some photos by the submitter's name (`/ompatel.webp`, `/sofiakhan.png`, `/simeonskinder.jpeg`, `/jayanipitta.jpg`). These are food photos named after the submitter, not headshots, and they match their recipes, so they're kept. The exception: because the site looks the photo up by author, Chickpea Chaat shows Jayani Pitta's Butternut Squash Curry photo, so Chickpea Chaat has no image (see Flagged #19).
 
 **Tags**
 
@@ -72,7 +72,7 @@ Below, each recipe lists only what's specific to it. Tag changes are written old
 ## Per-recipe changes (site records)
 
 ### Cheat's Black Dhal (raw 2) → `cheats-black-dhal`
-- Image: headshot of the submitter (`/ompatel.webp`) → none.
+- Image: `/ompatel.webp` (a photo of this dhal, named after the submitter) → `cheats-black-dhal.webp`.
 - Step 2: "1 tbsp olive oil" → "the last 1 tbsp oil". The ingredient list has 3 tbsp rapeseed oil used 1 + 1 + 1, and no olive oil. Steps 2 and 3 were split into 3 steps.
 - "small pack coriander" → "1 small bunch coriander"; "400ml can coconut milk" → "1 (400 ml) can coconut milk"; "chilli" → "chili". Oven temperature now also gives 400°F.
 - Servings "4" added (step 3 divides into four bowls).
@@ -90,7 +90,7 @@ Below, each recipe lists only what's specific to it. Tag changes are written old
 - Tags: VHP, HP, SA, HH → **Vegetarian**. Not Vegan (ghee or clarified butter). Not High Protein: no protein figure.
 
 ### Mutton Keema Aloo Cutlets (raw 4) → `mutton-keema-aloo-cutlets`
-- Image: submitter headshot (`/sofiakhan.png`) → none.
+- Image: `/sofiakhan.png` (a photo of the cutlets, named after the submitter) → `mutton-keema-aloo-cutlets.webp`.
 - **Steps were cut off** after mixing the filling, with nothing on shaping, breading or baking, though egg, breadcrumbs and oil spray are in the ingredients. Steps 6–8 (shape about 2 tbsp each; dip in egg, coat in crumbs, press; spray and bake at 400°F for 10–15 min, +10 min from frozen) were added from the cited source (moonrice.net), summarized in our own words. Servings "16 cutlets" is from the same source.
 - Existing steps condensed (steps 2–4 had separate "grate the ginger"/"chop the garlic" items; combined). "mix ground 1 lb ground mutton" duplication removed.
 - Time "15 mins cook time, 15 mins prep time" → "30 min". Cost "Would fall around $10-$15" → "$10–15".
@@ -98,7 +98,7 @@ Below, each recipe lists only what's specific to it. Tag changes are written old
 - Tags: HP, SA → **none**. 7 g protein per cutlet; contains meat and egg.
 
 ### Tandoori Salmon (raw 5) → `tandoori-salmon`
-- Image: submitter headshot (`/simeonskinder.jpeg`) → none.
+- Image: `/simeonskinder.jpeg` (a photo of tandoori salmon, named after the submitter) → `tandoori-salmon.webp`.
 - Category "Can be for lunch and dinner" → **Dinner**.
 - Ingredients reformatted from "Name – qty" to "qty name". Steps: added the black pepper and fenugreek leaves (listed but never used) to the marinade, and the chaat masala (also listed but unused) as a finishing sprinkle.
 - Time "Total time including preparation might be around 40 minutes." → "45 min (including 30 min marinating)" (5 + 30 + 10–15 from the steps). Servings "2" (2 fillets).
@@ -106,7 +106,7 @@ Below, each recipe lists only what's specific to it. Tag changes are written old
 - Tags: HP, SA, HH → **High Protein** (31 g).
 
 ### Chickpea Chaat (raw 6) → `chickpea-chaat`
-- Image: submitter headshot (`/jayanipitta.jpg`) → none.
+- Image: `/jayanipitta.jpg` → none. The site picks this photo by author name, and it's Jayani Pitta's Butternut Squash Curry, not chaat (Flagged #19).
 - **Steps were incomplete**: the tomatoes, pomegranate, chaat masala, lemon and the boiled potato were listed but never added. Steps 2–3 now add them. No source URL, so this is our completion; please confirm with the submitter.
 - Description: "More over" → "Moreover", reworded; "cucmber" → "cucumber" (steps).
 - Nutrition was prose ("14.5 grams of protein per 1 can of chickpeas…") → Protein / Fiber with a note that it's per can.
@@ -114,7 +114,7 @@ Below, each recipe lists only what's specific to it. Tag changes are written old
 - Tags: VHP, Dorm, HP, SA → **Vegetarian, Dorm Friendly**. Not High Protein: no per-serving figure.
 
 ### Butternut Squash Curry (raw 9) → `butternut-squash-curry`
-- Image: submitter headshot (`/jayanipitta.jpg`, also used for Chickpea Chaat) → none.
+- Image: `/jayanipitta.jpg` (a photo of this squash curry, named after the submitter; the site also shows it on Chickpea Chaat) → `butternut-squash-curry.webp`.
 - Description: "is the perfect dish to turn into warm, summer dish" → "makes a comforting curry" (grammar).
 - Nutrition "Fibre" → Fiber; Carbs/Sugar/Protein/Salt kept (no calories given).
 - Storage "A week, refrigerated" → "Refrigerate for up to a week."
@@ -375,7 +375,7 @@ PDF recipes that match site recipes are noted on those recipes above. Neal's Raj
 
 Changes made when this data replaced the placeholder recipes on the site (2026-12-01).
 
-**Images.** All 36 photos were resized to at most 1200 px on the long side (never enlarged), rotated per their EXIF orientation, and saved as WebP at quality 72 in `public/cookbook/recipes/<slug>.webp`. A one-off script did this with `sharp`; it isn't committed. Total size went from 11.4 MB to 3.6 MB. Four photos that were already small JPEGs grew slightly as WebP: Foxtail Millet Pongal 159 KB → 159 KB, Greek Chicken & Rice Bowl 124 → 164 KB, Pesara Pappu Upma 44 → 53 KB, Veg Kolhapuri 103 → 134 KB. The full-size originals are on the `claude/cookbook-recipes-data-backup` branch. Every `image` path changed from `/cookbook/<slug>.<ext>` to `/cookbook/recipes/<slug>.webp`.
+**Images.** All 40 photos were resized to at most 1200 px on the long side (never enlarged), rotated per their EXIF orientation, and saved as WebP at quality 72 in `public/cookbook/recipes/<slug>.webp`. A one-off script did this with `sharp`; it isn't committed. Total size went from 14.2 MB to 3.9 MB. Five photos that were already small JPEGs grew slightly as WebP: Foxtail Millet Pongal 159 KB → 159 KB, Greek Chicken & Rice Bowl 124 → 164 KB, Pesara Pappu Upma 44 → 53 KB, Veg Kolhapuri 103 → 134 KB, Butternut Squash Curry 120 → 152 KB. The full-size originals are on the `claude/cookbook-recipes-data-backup` branch. Every `image` path changed from `/cookbook/<slug>.<ext>` to `/cookbook/recipes/<slug>.webp`.
 
 **Prep and cook times.** The site's recipe type has optional `prepTime` and `cookTime`, shown under the total time. They were added only where the submitter gave a prep/cook split in the raw `cookingTime`, and each pair adds up to the total:
 
@@ -400,7 +400,7 @@ Things we couldn't settle from the data. Each one has a default in `recipes.json
 1. **PDF-only recipes added.** The 5 recipes above weren't on the site, and 2 of them (Sheet-Pan Masala, Baked Masala Salmon) have no quantities. Keep, fill in, or delete?
 2. **Paneer Kathi Roll attribution.** The site says Ariana Patel (source: ministryofcurry.com). The PDF says "Nithya Mamalayan: family recipe" with a spicecravings.com URL, but its ingredients match the site version. Kept Ariana Patel.
 3. **Neal's Dal Makhani vs. Neal's Rajma.** The PDF retitled it "Neal's Rajma". Being moong + rajma rather than urad, the PDF title may be the intended one. Kept the site title.
-4. **Neal Wasudev.** The site's photo map points both "Neal Parekh" and "Neal Wasudev" at the same headshot (`/neal.png`), and Neal Wasudev isn't in the PDF's contributor list. This could be a second Neal or a mistake. Kept as submitted for the two November recipes.
+4. **Neal Wasudev.** The site's photo map points both "Neal Parekh" and "Neal Wasudev" at the same image (`/neal.png`; no recipe uses it), and Neal Wasudev isn't in the PDF's contributor list. This could be a second Neal or a mistake. Kept as submitted for the two November recipes.
 5. **Neal Parekh vs. "Neil Parekh".** The PDF's thank-you page says "Neil"; everywhere else says "Neal". Kept "Neal".
 6. **Egg dishes aren't tagged Vegetarian** (Chickpea Shakshuka, Masala Egg Scramble). Many South Asian vegetarians don't eat eggs. If you'd rather count eggs as vegetarian, add the tag to those two.
 7. **Dropped "Heart Health" and "South Asian Focused" tags.** They're on 29 and 36 of 43 records, and the whole site is about South Asian heart health, so they don't narrow anything. They could come back as a badge if you want them.
@@ -415,3 +415,4 @@ Things we couldn't settle from the data. Each one has a default in `recipes.json
 16. **Assumed sources:** Chickpea Chaat and Winter Protein Bowl had an empty source and are marked "Family recipe". Green Romesco, Mushroom Galette, Chicken Kadhai, Greek Bowl and Chicken Biryani Bowl had empty sources and show none.
 17. **Missing submission dates:** Low-Carb Cabbage Rolls, Chickpea Shakshuka, Puda.
 18. **Lunch vs. Dinner** categories are the submitters' choices and are somewhat arbitrary (e.g. Chicken Kadhai is Lunch, Chicken Biryani Bowl is Dinner).
+19. **Chickpea Chaat has no photo.** The site picks some photos by the submitter's name, so Chickpea Chaat shows Jayani Pitta's Butternut Squash Curry photo. It's left without one. If there's a real chaat photo, add it.

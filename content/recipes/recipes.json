@@ -47,7 +47,8 @@
       { "label": "Salt", "value": "1.3 g" }
     ],
     "storage": "Refrigerate in an airtight container for up to 4 days; reheat on the stove or in the microwave with a splash of water or coconut milk. Freeze in portions for up to 3 months and thaw overnight in the fridge. Add the coriander and lime fresh when serving.",
-    "source": "https://www.bbcgoodfood.com/recipes/cheats-black-dhal"
+    "source": "https://www.bbcgoodfood.com/recipes/cheats-black-dhal",
+    "image": "/cookbook/recipes/cheats-black-dhal.webp"
   },
   {
     "slug": "lentil-dosas",
@@ -145,7 +146,8 @@
     ],
     "nutritionNote": "Per cutlet.",
     "storage": "Breaded, uncooked cutlets keep for 6+ months in the freezer if wrapped tightly; bake straight from frozen.",
-    "source": "https://moonrice.net/mutton-mozarella-nuggets/"
+    "source": "https://moonrice.net/mutton-mozarella-nuggets/",
+    "image": "/cookbook/recipes/mutton-keema-aloo-cutlets.webp"
   },
   {
     "slug": "tandoori-salmon",
@@ -197,7 +199,8 @@
       { "label": "Sodium", "value": "90 mg" }
     ],
     "storage": "Refrigerate in an airtight container for 2–3 days or freeze for up to 2 months. Reheat in the microwave (1–2 min), oven (350°F for 8–10 min) or on the stove (3–5 min over low heat).",
-    "source": "https://www.penzeys.com/shop/recipes/tandoori-salmon/"
+    "source": "https://www.penzeys.com/shop/recipes/tandoori-salmon/",
+    "image": "/cookbook/recipes/tandoori-salmon.webp"
   },
   {
     "slug": "chickpea-chaat",
@@ -437,7 +440,8 @@
       { "label": "Salt", "value": "0.51 g" }
     ],
     "storage": "Refrigerate for up to a week.",
-    "source": "https://www.bbcgoodfood.com/recipes/indian-butternut-squash-curry"
+    "source": "https://www.bbcgoodfood.com/recipes/indian-butternut-squash-curry",
+    "image": "/cookbook/recipes/butternut-squash-curry.webp"
   },
   {
     "slug": "sabudana-waffles",
